@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Section, SectionHeading } from "./Section";
 import { process } from "@/content/site";
 import { Check } from "./Icons";
+import BookLink from "./BookLink";
 
 export default function Process() {
   const trackRef = useRef<HTMLOListElement>(null);
@@ -137,9 +138,9 @@ export default function Process() {
       </ol>
 
       <div data-reveal className="mt-12 flex flex-wrap items-center gap-4">
-        <a href="#book" className="btn btn-primary">
+        <BookLink className="btn btn-primary">
           Start with the audit call
-        </a>
+        </BookLink>
         <span className="text-[13.5px] text-mute">
           We&rsquo;ll walk you through this on the call, mapped to your account.
         </span>

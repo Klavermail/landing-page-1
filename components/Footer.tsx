@@ -1,5 +1,6 @@
 import { Logo } from "./Logo";
 import { emailDesigns, footer, reviews, site } from "@/content/site";
+import BookLink from "./BookLink";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -22,12 +23,11 @@ export default function Footer() {
             <p className="mt-5 max-w-[36ch] text-[13.5px] leading-relaxed text-mute">
               {footer.blurb}
             </p>
-            <a
-              href="#book"
+            <BookLink
               className="btn btn-primary mt-7 !px-5 !py-2.5 !text-[13.5px]"
             >
               Book a free audit call
-            </a>
+            </BookLink>
           </div>
 
           {/* ── Link columns ─────────────────────────────────────────── */}

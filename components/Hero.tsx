@@ -1,6 +1,7 @@
 import { accent } from "@/lib/accent";
 import { cta, hero } from "@/content/site";
 import { Check } from "./Icons";
+import BookLink from "./BookLink";
 
 export default function Hero() {
   return (
@@ -68,7 +69,7 @@ export default function Hero() {
           style={{ ["--reveal-delay" as string]: "310ms" }}
           className="mt-11 flex flex-col gap-3 sm:flex-row sm:items-center"
         >
-          <a href="#book" className="btn btn-primary">
+          <BookLink className="btn btn-primary">
             {cta.primary}
             <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden>
               <path
@@ -79,7 +80,7 @@ export default function Hero() {
                 strokeLinejoin="round"
               />
             </svg>
-          </a>
+          </BookLink>
           <a href="#results" className="btn btn-ghost">
             {cta.secondary}
           </a>

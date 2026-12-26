@@ -1,6 +1,7 @@
 import { accent } from "@/lib/accent";
 import { cta, finalCta, site } from "@/content/site";
 import { Arrow } from "./Icons";
+import BookLink from "./BookLink";
 
 export default function FinalCta() {
   return (
@@ -31,10 +32,10 @@ export default function FinalCta() {
           style={{ ["--reveal-delay" as string]: "160ms" }}
           className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
-          <a href="#book" className="btn btn-primary !px-8 !py-[1.1rem] !text-base">
+          <BookLink className="btn btn-primary !px-8 !py-[1.1rem] !text-base">
             {cta.primary}
             <Arrow className="h-4 w-4" />
-          </a>
+          </BookLink>
           <a href={`mailto:${site.email}`} className="btn btn-ghost">
             Email us instead
           </a>

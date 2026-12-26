@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { cta } from "@/content/site";
 import { Arrow } from "./Icons";
+import BookLink from "./BookLink";
 
 /**
  * Mobile-only sticky bar. Appears once the hero is off screen and hides again
@@ -33,10 +34,10 @@ export default function StickyCta() {
         show ? "translate-y-0" : "translate-y-full"
       }`}
     >
-      <a href="#book" className="btn btn-primary w-full">
+      <BookLink className="btn btn-primary w-full">
         {cta.primary}
         <Arrow className="h-4 w-4" />
-      </a>
+      </BookLink>
     </div>
   );
 }

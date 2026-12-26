@@ -1,6 +1,7 @@
 import { Section, SectionHeading } from "./Section";
 import { faq } from "@/content/site";
 import { Plus } from "./Icons";
+import BookLink from "./BookLink";
 
 export default function Faq() {
   // FAQPage structured data — lets these questions surface in search results.
@@ -43,9 +44,9 @@ export default function Faq() {
 
       <p data-reveal className="mt-12 text-center text-[14.5px] text-mute">
         Still got a question?{" "}
-        <a href="#book" className="font-medium text-lime underline decoration-lime/35 underline-offset-4 transition-colors hover:decoration-lime">
+        <BookLink className="font-medium text-lime underline decoration-lime/35 underline-offset-4 transition-colors hover:decoration-lime">
           Ask it on the call
-        </a>
+        </BookLink>
         .
       </p>
 

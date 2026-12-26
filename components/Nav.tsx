@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { cta, emailDesigns, nav, reviews, site } from "@/content/site";
+import BookLink from "./BookLink";
 
 export default function Nav() {
   // drop the Work link while there are no designs to show
@@ -56,9 +57,9 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <a href="#book" className="btn btn-primary hidden !px-5 !py-2.5 !text-[14px] sm:inline-flex">
+          <BookLink className="btn btn-primary hidden !px-5 !py-2.5 !text-[14px] sm:inline-flex">
             {cta.primary}
-          </a>
+          </BookLink>
 
           <button
             type="button"
@@ -100,13 +101,12 @@ export default function Nav() {
               {item.label}
             </a>
           ))}
-          <a
-            href="#book"
+          <BookLink
             onClick={() => setOpen(false)}
             className="btn btn-primary mt-5 w-full"
           >
             {cta.primary}
-          </a>
+          </BookLink>
           <a
             href={`mailto:${site.email}`}
             className="mt-2 py-2 text-center font-mono text-xs tracking-widest text-mute-2 uppercase"
