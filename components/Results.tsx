@@ -73,14 +73,31 @@ export default function Results() {
               className="panel panel-hover group block w-full overflow-hidden p-0 text-left"
               aria-label={`Expand result: ${item.metric} ${item.caption}`}
             >
-              <span className="relative block overflow-hidden bg-panel-2">
+              {/*
+                Fixed 16:10 box with object-contain. The screenshots are not all
+                the same shape — a tall flow card next to two wide dashboards
+                would otherwise stretch its row and leave the others floating.
+                Contain (not cover) keeps every number legible; the lightbox
+                shows each one at full size anyway.
+              */}
+              <span className="relative block aspect-[16/10] overflow-hidden bg-panel-2 p-3">
+                {/*
+                  unoptimized, as for the email designs: Next's optimizer
+                  re-encodes these WebPs to JPEG and takes 266KB of lossless
+                  screenshot down to 38KB, which turns dashboard figures to
+                  mush. The files are already lossless WebP — ship them as is
+                  and let the blur placeholder cover the load.
+                */}
                 <Image
                   src={item.src}
                   alt={item.alt}
-                  width={1280}
-                  height={800}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="h-auto w-full transition-transform duration-[900ms] ease-out group-hover:scale-[1.035]"
+                  width={item.w}
+                  height={item.h}
+                  unoptimized
+                  loading="lazy"
+                  placeholder="blur"
+                  blurDataURL={item.blur}
+                  className="h-full w-full rounded-[6px] object-contain transition-transform duration-[900ms] ease-out group-hover:scale-[1.035]"
                 />
                 <span
                   aria-hidden
@@ -98,9 +115,11 @@ export default function Results() {
                   </span>
                   <span className="mt-2 block text-[13.5px] text-white/80">{item.caption}</span>
                 </span>
-                <span className="shrink-0 text-right font-mono text-[10px] leading-relaxed tracking-[0.1em] text-mute-2 uppercase">
-                  {item.niche}
-                </span>
+                {item.niche && (
+                  <span className="shrink-0 text-right font-mono text-[10px] leading-relaxed tracking-[0.1em] text-mute-2 uppercase">
+                    {item.niche}
+                  </span>
+                )}
               </span>
             </button>
           </li>
@@ -108,9 +127,10 @@ export default function Results() {
       </ul>
 
       <p className="mt-8 max-w-2xl text-[12.5px] leading-relaxed text-mute-2">
-        Screenshots are attributed-revenue views taken from live client Klaviyo accounts.
-        Brand names withheld where clients asked. Results vary with list size, margin and
-        offer — we&rsquo;ll give you a forecast based on your own account on the call.
+        Screenshots are taken straight from live client Klaviyo accounts, unedited.
+        Brand names withheld where clients asked. Figures are in the account&rsquo;s own
+        currency. Results vary with list size, margin and offer — we&rsquo;ll give you a
+        forecast based on your own account on the call.
       </p>
 
       {/* ── Lightbox ───────────────────────────────────────────────────── */}
@@ -139,8 +159,9 @@ export default function Results() {
               <Image
                 src={current.src}
                 alt={current.alt}
-                width={1280}
-                height={800}
+                width={current.w}
+                height={current.h}
+                unoptimized
                 className="h-auto w-full"
                 priority
               />
@@ -150,9 +171,11 @@ export default function Results() {
               <p className="text-[15px] text-white">
                 <span className="font-display mr-2 text-xl text-lime">{current.metric}</span>
                 {current.caption}
-                <span className="ml-2 font-mono text-[11px] tracking-[0.1em] text-mute-2 uppercase">
-                  {current.niche}
-                </span>
+                {current.niche && (
+                  <span className="ml-2 font-mono text-[11px] tracking-[0.1em] text-mute-2 uppercase">
+                    {current.niche}
+                  </span>
+                )}
               </p>
 
               <div className="flex items-center gap-2">

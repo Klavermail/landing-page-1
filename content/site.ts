@@ -173,7 +173,7 @@ export const emailDesigns = {
 export const results = {
   eyebrow: "Receipts",
   headline: "Straight out of the Klaviyo dashboard",
-  sub: "No cherry-picked vanity metrics, no “results may vary” asterisk buried at the bottom. These are attributed revenue screenshots from live accounts.",
+  sub: "No cherry-picked vanity metrics, no “results may vary” asterisk buried at the bottom. These are unedited screenshots from live client accounts.",
   band: [
     { value: "$845K", label: "Attributed email revenue generated" },
     { value: "36%", label: "Average share of total revenue from email" },
@@ -182,19 +182,52 @@ export const results = {
     // process commitment, not a results claim, so it is safe to ship as-is.
     { value: "30 days", label: "From kickoff to live revenue flows" },
   ],
+  /**
+   * Real screenshots. Every number below is read straight off the image — do
+   * not round up or restate one without changing the screenshot to match.
+   *
+   * `niche` is optional and renders only when set. It is left off until the
+   * brand category for each account is confirmed; inventing one would put a
+   * made-up claim next to a real number.
+   */
   items: [
-    // ⚠️ PLACEHOLDER RESULTS — invented, not real client outcomes.
-    // Six, chosen to spread across metric types (% lift, dollars, share of
-    // revenue, rate, multiplier) rather than repeat one shape. The dollar
-    // figures total $166K, comfortably under the $845K lifetime number.
-    // Replace all six with real Klaviyo screenshots and real numbers.
-    { src: "/results/result-01.svg", alt: "Klaviyo dashboard showing attributed revenue growth", metric: "+312%", caption: "flow revenue in 90 days", niche: "Skincare" },
-    { src: "/results/result-02.svg", alt: "Klaviyo flow performance dashboard", metric: "+$128K", caption: "from email in 6 months", niche: "Apparel" },
-    { src: "/results/result-03.svg", alt: "Klaviyo campaign revenue dashboard", metric: "41%", caption: "of total revenue from email", niche: "Supplements" },
-    { src: "/results/result-05.svg", alt: "Klaviyo Black Friday campaign results", metric: "$38K", caption: "in one BFCM weekend", niche: "Accessories" },
-    { src: "/results/result-06.svg", alt: "Klaviyo deliverability and open rate dashboard", metric: "28% → 54%", caption: "open rate after list cleanup", niche: "Beauty" },
-    { src: "/results/result-08.svg", alt: "Klaviyo year over year revenue comparison", metric: "2.7x", caption: "email revenue year on year", niche: "Pet" },
-  ],
+    {
+      src: "/results/A1.webp",
+      blur: "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoKAAQAA4BaJaQAAu19/l0AAP73CKBYC/zJfwYAAAA=",
+      w: 1439,
+      h: 620,
+      alt: "Klaviyo business performance summary: $43,920.76 attributed revenue, 35% of total, up 85% on the previous period",
+      metric: "$43.9K",
+      caption: "attributed to email in 30 days — up 85%",
+    },
+    {
+      src: "/results/A2.webp",
+      blur: "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAAAwAQCdASoKAAwAA4BaJaQAA3AA/vQNnuywTsO1ivAAAA==",
+      w: 926,
+      h: 1088,
+      alt: "Klaviyo welcome flow email: 55% open rate, 11.5% click rate, 7% placed order, A$10.67k revenue from 12,700 delivered",
+      metric: "A$10.7K",
+      caption: "from one welcome email — 55% opens",
+    },
+    {
+      src: "/results/A3.webp",
+      blur: "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAAAwAQCdASoKAAUAA4BaJaQAA3AA/vR93bHPcev7rHneKgAA",
+      w: 1376,
+      h: 734,
+      alt: "Klaviyo business performance summary: A$68,690.91 attributed revenue, 33% of total, up 254% on the previous period",
+      metric: "+254%",
+      caption: "attributed email revenue, month on month",
+    },
+  ] as {
+    src: string;
+    blur: string;
+    w: number;
+    h: number;
+    alt: string;
+    metric: string;
+    caption: string;
+    niche?: string;
+  }[],
 };
 
 /* ── REVIEWS ──────────────────────────────────────────────────────────────── */
