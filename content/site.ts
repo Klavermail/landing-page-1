@@ -371,7 +371,7 @@ export const founder = {
 // ⚠️  Only keep this if you will genuinely honour it. Edit the terms to match
 //     what you actually offer, or set `enabled: false` to hide the section.
 export const guarantee = {
-  enabled: true,
+  enabled: false,
   eyebrow: "Risk reversal",
   headline: "If email isn’t your best-performing channel in 90 days, month four is on us",
   body: "We take the risk because we’ve done this enough times to know how it goes. Work with us for 90 days. If attributed email revenue hasn’t grown by at least 2x what it was the month before we started, you don’t pay for month four — and you keep every flow, template and asset we built.",
@@ -460,6 +460,41 @@ export const booking = {
 export const finalCta = {
   headline: "Your list is earning something right now. It should be earning more.",
   sub: "Find out exactly how much you’re leaving on the table. It takes 30 minutes.",
+};
+
+/* ── LEAD MAGNET POP-UP ───────────────────────────────────────────────────── */
+/**
+ * Free-plan safe by design. Nothing here uses a Kit sequence, visual
+ * automation or rule — all three stop sending the moment the Creator trial
+ * lapses. The guide is delivered by the Kit form's own incentive email, and
+ * everything after it goes out as a broadcast. Both are free forever.
+ *
+ * The pop-up stays hidden until `enabled` is true, so a half-configured
+ * version can never reach a visitor. Turn it on once the Kit form exists and
+ * KIT_API_KEY + KIT_FORM_ID are set in Vercel.
+ */
+export const guide = {
+  enabled: false,
+
+  // ⚠️ Ibrahim's to rewrite — this is a plausible default drawn from the page's
+  // own positioning, not a brief you gave me. The title here must match the
+  // guide the Kit form actually delivers.
+  eyebrow: "Free guide",
+  headline: "The 9 Klaviyo flows that should be live before you spend another dollar on ads",
+  sub: "The exact flows we build for every brand we take on, in the order we build them, with the trigger and timing for each. Twelve pages, no fluff, no pitch.",
+  bullets: [
+    "Which flow to build first, and why it is almost never the welcome series",
+    "The timing and trigger we use on each one",
+    "What a healthy number looks like, so you can tell if yours is broken",
+  ],
+  cta: "Send me the guide",
+  placeholder: "you@yourbrand.com",
+  success: "Check your inbox — it's on its way.",
+  consent: "No spam. Unsubscribe in one click.",
+
+  /** Show once a visitor has read enough to care, then not again for 30 days. */
+  scrollPercent: 55,
+  remindAfterDays: 30,
 };
 
 /* ── FOOTER ───────────────────────────────────────────────────────────────── */

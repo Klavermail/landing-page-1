@@ -17,6 +17,7 @@ import Footer from "@/components/Footer";
 import StickyCta from "@/components/StickyCta";
 import EmailLightbox from "@/components/EmailLightbox";
 import ScrollReveal from "@/components/ScrollReveal";
+import GuidePopup from "@/components/GuidePopup";
 
 /**
  * Section order is deliberate — it follows the buyer's questions in the order
@@ -50,6 +51,7 @@ export default function Page() {
       <Footer />
       <EmailLightbox />
       <StickyCta />
+      <GuidePopup />
       <ScrollReveal />
     </>
   );
